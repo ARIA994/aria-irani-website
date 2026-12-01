@@ -210,7 +210,17 @@ class Component extends DCLogic {
     const top = r.l + r.h + Math.max(20, r.W * 0.02);
     const avail = Math.max(120, r.H - top - r.l);
     const sumInv = ratios.reduce((acc, x) => acc + 0.95 / x, 0);
-    return { ratios: ratios, limit: (avail - 5 * 6) / sumInv };
+    let fit = Infinity;
+    const img = document.querySelector('img[src="assets/duo.jpg"]');
+    const p = document.querySelector('p[aria-label="About"]');
+    if (img && p && img.offsetWidth && img.offsetHeight) {
+      const gap = Math.max(16, r.W * 0.02);
+      const left = p.offsetLeft;
+      const beside = img.offsetLeft - gap - left;
+      const above = (img.offsetTop - gap - top - 5 * 6) / sumInv;
+      fit = Math.max(beside, above, 80);
+    }
+    return { ratios: ratios, limit: (avail - 5 * 6) / sumInv, fit: fit };
   };
   onScroll = (e) => {
     if (!e || e.type === 'scroll') this.lastY = this.readY(e);
@@ -228,7 +238,7 @@ class Component extends DCLogic {
       const r = m.r, wk = m.wk, ab = m.ab;
       let fs = null, gs = null;
       if (ab && r) {
-        const T = Math.min(r.W < 700 ? r.W - 2 * r.l - 2 * Math.max(28, r.W * 0.034) : r.w * 0.85, ab.limit);
+        const T = Math.min(r.W < 700 ? r.W - 2 * r.l - 2 * Math.max(28, r.W * 0.034) : r.w * 0.85, ab.limit, ab.fit);
         gs = ab.ratios.map((x) => Math.round((T / x) * 10) / 10);
       }
       this.startContact();
@@ -240,6 +250,8 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     window.addEventListener('resize', this.onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.mc = null; this.onScroll(); });
+    const duo = document.querySelector('img[src="assets/duo.jpg"]');
+    if (duo && !duo.complete) duo.addEventListener('load', () => { this.mc = null; this.onScroll(); });
     this.onScroll();
   }
   componentWillUnmount() {
