@@ -30,6 +30,10 @@ a{color:#1E1A17}a:hover{opacity:.7}
 .bs{background:#242424;border-color:#242424;color:#FFFFFF}
 .bs:hover{background:#FFFFFF;color:#242424;border-color:#FFFFFF}
 .bl{color:#F3F3F2;border-color:#F3F3F2}
+.hw-l{color:#242424;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hw-l:hover{color:#C4501C}
+.hw-s{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px}
+.hw-t{margin:0;padding:0 0 0 1.1em;display:flex;flex-direction:column;gap:6px}
 .bc{background:#E8783F;border-color:#E8783F;color:#242424;font-size:18px;font-weight:700;padding:15px 30px}
 .bc:hover{background:#F3F3F2;border-color:#F3F3F2;color:#242424}
 .bl:hover{background:#F3F3F2;color:#242424;border-color:#F3F3F2}
@@ -38,6 +42,8 @@ a{color:#1E1A17}a:hover{opacity:.7}
 .bgb{filter:blur(18px);will-change:opacity}
 .navx{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s ease,visibility .45s}
 @media (prefers-reduced-motion:reduce){.navx{transition:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
 .pj{display:inline-block;white-space:nowrap;text-decoration:none;color:#FFFFFF;font-weight:800;font-size:40px;line-height:.95;letter-spacing:-.02em}
 .pj:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;opacity:1}
@@ -193,6 +199,29 @@ a:focus-visible{outline:3px solid #2F6BFF;outline-offset:3px}
 </header>
 </div>
 </div>
+
+<section id="how" aria-label="How I work" style="margin:calc(-1 * clamp(24px,6vw,96px)) calc(-1 * clamp(16px,6vw,96px)) 0;background:#242424;padding:clamp(12px,1.6vw,24px) clamp(12px,1.6vw,24px) 0">
+  <div style="background:#EFEEEF;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px 48px;padding:clamp(32px,4.5vw,72px) clamp(16px,6vw,96px);box-sizing:border-box;color:#242424">
+    <h2 style="flex:0 1 420px;margin:0;font-size:clamp(44px,7vw,112px);font-weight:800;line-height:.92;letter-spacing:-.045em">How I work</h2>
+    <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:32px;font-size:17px;max-width:68ch">
+      <ol class="hw-s">
+          <li><div style="font-size:15px;font-weight:700;margin-bottom:4px">1. Find</div><div>I look at how your sales and ops team actually spends its week and list the tasks people repeat by hand.</div></li>
+          <li><div style="font-size:15px;font-weight:700;margin-bottom:4px">2. Automate</div><div>I build the automations with n8n, Claude and the tools you already use, like your CRM, Gmail and Airtable. Every number is checked by code, not guessed by AI.</div></li>
+          <li><div style="font-size:15px;font-weight:700;margin-bottom:4px">3. Hand over</div><div>You get working workflows, clear documentation, and a team that knows how to run them.</div></li>
+      </ol>
+      <div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px">Repetitive tasks I've automated</div>
+        <ul class="hw-t">
+          <li>Qualifying and routing inbound leads → <a class="hw-l" href="#case-router">Inbound Lead Router</a></li>
+          <li>Checking CRM data quality every week → <a class="hw-l" href="#case-hygiene">CRM Hygiene Agent</a></li>
+          <li>Writing and checking outbound emails per market → <a class="hw-l" href="#case-outbound">Outbound Loop</a></li>
+          <li>Finding companies that are ready to buy → <a class="hw-l" href="#case-alis">A.L.I.S.</a></li>
+          <li>Answering reps' questions from company documents → <a class="hw-l" href="#case-knowledge">Sales Knowledge Agent</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="projects" aria-label="Projects" style="margin:calc(-1 * clamp(24px,6vw,96px)) calc(-1 * clamp(16px,6vw,96px)) 0;background:#242424;padding:clamp(12px,1.6vw,24px)">
   <div style="display:flex;flex-direction:column">
